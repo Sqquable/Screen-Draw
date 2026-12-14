@@ -6,7 +6,7 @@ It is a real transparent window sitting above your desktop. Strokes are live vec
 shapes drawn over the app underneath; nothing is captured, nothing is saved, and closing
 the app removes every mark instantly.
 
-![Palette](artifacts/palette-strip.png "width=770")
+![Palette](artifacts/palette-strip.png "width=819")
 
 ![Strokes over a board](artifacts/strokes-preview.png "width=760")
 
@@ -61,9 +61,9 @@ the shortcut to stop it starting at login.
 
 1. Open your chess app or site, arrange the board.
 2. Press **Ctrl+Shift+P**. The palette appears at the top, and **drawing is active**.
-3. Sketch the plan: `ARROW` (already selected) for candidate moves, `BOX`/`OVAL` for weak
-   squares and defended regions, `MARK` for a translucent area highlight, `ERASE` to rub
-   strokes out.
+3. Sketch the plan: `ARROW` (already selected) for candidate moves, `PEN` for freehand
+   notes, `BOX`/`OVAL` for weak squares and defended regions, `MARK` for a translucent
+   area highlight, `ERASE` to rub strokes out.
 4. Press **Ctrl+Alt+D** (or the `DRAW` button) to switch to `PASS`. Now your clicks go
    through to the chess app while your notes stay visible, so you can actually play the
    move you planned.
@@ -79,6 +79,7 @@ diagonal, or a set of squares. They are shapes, not pixels from a screenshot.
 | Tool | Use |
 | --- | --- |
 | ARROW | drag start to end, arrowhead follows the drag (the default tool) |
+| PEN | freehand, smoothed; hold **Shift** for a straight line |
 | BOX | rectangular area with translucent fill |
 | OVAL | elliptical area with translucent fill |
 | MARK | wide translucent highlighter |

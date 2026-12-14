@@ -5,8 +5,9 @@ A fully transparent, always-on-top window that sits over whatever is on screen.
 You draw vector strokes on it (no screenshots, nothing saved). Toggle to
 click-through when you need to use the app underneath. Closing it erases everything.
 
-Tools: arrow, box area, oval area, highlighter, object eraser.
-Arrow is the default tool and the layer opens a couple of width steps above base.
+Tools: arrow, pen, box area, oval area, highlighter, object eraser.
+Arrow is the default tool; freehand pen is one click away. Every launch starts a
+couple of width steps above base.
 """
 from __future__ import annotations
 
@@ -68,6 +69,7 @@ DANGER = QColor(229, 72, 77)
 
 TOOLS = [
     ("arrow", "ARROW"),
+    ("pen", "PEN"),
     ("box", "BOX"),
     ("oval", "OVAL"),
     ("high", "MARK"),
