@@ -14,25 +14,24 @@ the app removes every mark instantly.
 
 ```bat
 git clone https://github.com/Sqquable/Screen-Draw.git
-cd screen-paint
+cd Screen-Draw
 pip install -r requirements.txt
 python app.py
 ```
 
-That opens the overlay and palette straight away — no daemon needed to try it.
+That opens the overlay and palette straight away — no tray helper needed to try it.
 `run-debug.bat` does the same from a double-click and installs PyQt6 if it is
-missing. For the global **Ctrl+Shift+P** shortcut, build the daemon once (see
+missing. For the global **Ctrl+Shift+P** shortcut, build the tray helper once (see
 [Launch](#launch)); it needs `g++` on your PATH.
 
 ## Launch
 
-The normal way is the background helper: press **Ctrl+Shift+P** anywhere and the
-drawing layer appears. That key is handled by a tiny native tray daemon
-(`screen-paint-daemon.exe`), which also starts with Windows.
+The normal way is the tray helper: press **Ctrl+Shift+P** anywhere and the drawing
+layer appears. That key belongs to a tiny native program, **Screen Marker**
+(`screen-marker.exe`), which also starts with Windows.
 
-Build and install it once with `python install_daemon.py`. It compiles
-`daemon.cpp`, writes `settings.ini` with your own paths, and registers the login
-shortcut.
+Build and install it once with `python install_tray.py`. It compiles `tray.cpp`,
+writes `settings.ini` with your own paths, and registers the login shortcut.
 
 - **Tray icon** — right-click for: *Open drawing*, *Hotkey enabled* (tick to turn the
   shortcut on/off), *Change shortcut...*, *Exit*.
@@ -49,12 +48,12 @@ Requires `PyQt6` (`pip install -r requirements.txt`).
 
 ## Starting with Windows
 
-The tray daemon is registered at login through
-`Startup\Screen Paint Daemon.lnk`, with **WindowStyle 7 (minimized)** and no arguments.
+The tray helper is registered at login through
+`Startup\Screen Marker.lnk`, with **WindowStyle 7 (minimized)** and no arguments.
 So after a restart it is already listening, but nothing opens on screen: no palette, no
 window, no Python process until you press the shortcut.
 
-`install_daemon.py` rebuilds the daemon and (re)installs that startup shortcut; delete
+`install_tray.py` rebuilds the helper and (re)installs that startup shortcut; delete
 the shortcut to stop it starting at login.
 
 ## Using it over a chess game
@@ -108,7 +107,7 @@ There is also a tray icon with the same actions.
 
 ## Background cost
 
-The thing that stays running is the daemon, not Python. Measured on this machine while
+The thing that stays running is the tray helper, not Python. Measured on this machine while
 idle with a hotkey registered:
 
 | Metric | Value |
@@ -126,7 +125,7 @@ shortcut. The Python drawing layer only exists while you are drawing.
 
 - Nothing is written to disk: no screenshots, no PNG export, no history. The strokes
   live in memory and die with the process.
-- Two small logs exist for diagnosing problems: `daemon.log` (tray and launch events,
+- Two small logs exist for diagnosing problems: `screen-marker.log` (tray and launch events,
   a few lines per use) and `app-error.log` (only if the drawing layer raises). Neither
   records what you draw.
 - The overlay spans all monitors and never takes keyboard focus, so your other app keeps
@@ -142,22 +141,22 @@ shortcut. The Python drawing layer only exists while you are drawing.
 | Symptom | Fix |
 | --- | --- |
 | Ctrl+Shift+P does nothing | Right-click the tray icon: if *Hotkey enabled* is unticked, tick it. Otherwise pick *Change shortcut* and try another combo. |
-| No tray icon at all | The daemon is not running. Build and start it with `python install_daemon.py`; it also starts at login (see above). |
+| No tray icon at all | The tray helper is not running. Build and start it with `python install_tray.py`; it also starts at login (see above). |
 | "That combination is already used" | Windows or another app owns it; the previous shortcut is kept. Choose a different one. |
 | Nothing draws | You may be in `PASS`. Look at the mode button; press `Ctrl+Alt+D` until it reads `DRAW`. |
 | Palette visible but clicks go to the app behind | Same cause, same fix. |
 | Overlay invisible over a game | The game is exclusive-fullscreen; switch it to borderless/windowed. |
 | Hotkeys do nothing | Another app owns the combo; use the palette buttons instead. |
-| Two copies | The tray daemon sends "show" to the running copy; only one layer ever exists. `daemon.log` shows what each press did. |
+| Two copies | The tray helper sends "show" to the running copy; only one layer ever exists. `screen-marker.log` shows what each press did. |
 
 ## Files
 
 | Path | Purpose |
 | --- | --- |
 | `app.py` | overlay window, drawing engine, palette, in-app hotkeys, tray |
-| `daemon.cpp` | native tray daemon: global hotkey, enable/disable, shortcut capture, autostart |
-| `install_daemon.py` | builds `screen-paint-daemon.exe`, writes `settings.ini`, installs the startup shortcut |
-| `settings.ini` | hotkey combo, enabled flag, paths used by the daemon — generated locally, not in the repo (`settings.ini.example` shows the shape) |
+| `tray.cpp` | native tray helper: global hotkey, enable/disable, shortcut capture, autostart |
+| `install_tray.py` | builds `screen-marker.exe`, writes `settings.ini`, installs the startup shortcut |
+| `settings.ini` | hotkey combo, enabled flag, paths used by the tray helper — generated locally, not in the repo (`settings.ini.example` shows the shape) |
 | `autostart.py` | `--enable` / `--disable` / `--start` for the login shortcut on its own |
 | `requirements.txt` | `PyQt6` |
 | `run-debug.bat` | double-click launch with a console, installs PyQt6 if missing |

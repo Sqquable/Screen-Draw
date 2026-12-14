@@ -1,5 +1,5 @@
-# Example of the file install_daemon.py generates. Copy it to settings.ini and
-# replace the three paths with your own, or simply run install_daemon.py which
+# Example of the file install_tray.py generates. Copy it to settings.ini and
+# replace the three paths with your own, or simply run install_tray.py which
 # writes this for you.
 [screenpaint]
 enabled=1

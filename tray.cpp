@@ -1,4 +1,4 @@
-// Screen Paint background daemon.
+// Screen Marker - the Screen Paint tray helper.
 //
 // Sits in the tray, does nothing until you press the hotkey, and stays tiny
 // (a couple of MB, no timer, no polling loop beyond the message queue).
@@ -6,7 +6,7 @@
 // Tray menu: open the drawing layer, enable/disable the hotkey, change the
 // shortcut to any combination, exit.
 //
-// Build: see build_daemon.py  (g++ -Os -static -s -mwindows)
+// Build: see install_tray.py  (g++ -Os -static -s -mwindows)
 
 #define UNICODE
 #define _UNICODE
@@ -22,9 +22,9 @@
 #define IDM_RELOAD       1004
 #define IDM_EXIT         1005
 
-static const wchar_t* WINDOW_CLASS = L"ScreenPaintDaemonWnd";
+static const wchar_t* WINDOW_CLASS = L"ScreenMarkerWnd";
 static const wchar_t* CAPTURE_CLASS = L"ScreenPaintCaptureWnd";
-static const wchar_t* APP_TITLE = L"Screen Paint";
+static const wchar_t* APP_TITLE = L"Screen Marker";
 static const wchar_t* PIPE_NAME = L"\\\\.\\pipe\\screen-paint-overlay";
 
 struct Config {
@@ -63,7 +63,7 @@ static std::wstring Join(const std::wstring& a, const wchar_t* b) {
 // Action log: a line per tray/hotkey event, nothing while idle. Cheap, and it
 // means "the hotkey did nothing" can be diagnosed instead of guessed at.
 static void Log(const std::wstring& message) {
-    std::wstring path = Join(ExeDir(), L"daemon.log");
+    std::wstring path = Join(ExeDir(), L"screen-marker.log");
     HANDLE file = CreateFileW(path.c_str(), FILE_APPEND_DATA, FILE_SHARE_READ, nullptr,
                               OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (file == INVALID_HANDLE_VALUE) return;
@@ -90,7 +90,7 @@ static void Log(const std::wstring& message) {
 // Keep the action log from growing forever: it only ever holds a few lines,
 // so anything large is stale and gets dropped at startup.
 static void TrimLog() {
-    std::wstring path = Join(ExeDir(), L"daemon.log");
+    std::wstring path = Join(ExeDir(), L"screen-marker.log");
     WIN32_FILE_ATTRIBUTE_DATA data;
     if (GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &data)) {
         ULARGE_INTEGER size;
@@ -183,7 +183,7 @@ static void AddTrayIcon() {
     nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
     nid.uCallbackMessage = WM_TRAY_CALLBACK;
     nid.hIcon = g_iconSmall ? g_iconSmall : g_icon;
-    wsprintfW(nid.szTip, L"Screen Paint - %s", HotkeyLabel().c_str());
+    wsprintfW(nid.szTip, L"Screen Marker - %s", HotkeyLabel().c_str());
     Shell_NotifyIconW(NIM_ADD, &nid);
 }
 
@@ -193,7 +193,7 @@ static void UpdateTrayIcon() {
     nid.hWnd = g_hwnd;
     nid.uID = 1;
     nid.uFlags = NIF_TIP;
-    wsprintfW(nid.szTip, L"Screen Paint - %s", HotkeyLabel().c_str());
+    wsprintfW(nid.szTip, L"Screen Marker - %s", HotkeyLabel().c_str());
     Shell_NotifyIconW(NIM_MODIFY, &nid);
 }
 
@@ -442,7 +442,7 @@ static void ShowTrayMenu() {
 }
 
 // ------------------------------------------------------------------ handlers
-static LRESULT CALLBACK DaemonProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+static LRESULT CALLBACK TrayProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == g_taskbarCreated && g_taskbarCreated != 0) {
         AddTrayIcon();
         return 0;
@@ -480,7 +480,7 @@ static LRESULT CALLBACK DaemonProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
             nid.hWnd = hwnd;
             nid.uID = 1;
             Shell_NotifyIconW(NIM_DELETE, &nid);
-            Log(L"daemon exiting");
+            Log(L"tray helper exiting");
             PostQuitMessage(0);
             return 0;
         }
@@ -491,8 +491,8 @@ static LRESULT CALLBACK DaemonProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lP
 
 // --------------------------------------------------------------------- main
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
-    // one daemon only
-    HANDLE mutex = CreateMutexW(nullptr, TRUE, L"ScreenPaintDaemonMutex");
+    // one tray helper only
+    HANDLE mutex = CreateMutexW(nullptr, TRUE, L"ScreenMarkerMutex");
     if (mutex && GetLastError() == ERROR_ALREADY_EXISTS) {
         // bring the existing instance's menu forward is not possible; just exit
         return 0;
@@ -505,7 +505,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
 
     WNDCLASSEXW wc = {0};
     wc.cbSize = sizeof(wc);
-    wc.lpfnWndProc = DaemonProc;
+    wc.lpfnWndProc = TrayProc;
     wc.hInstance = inst;
     wc.lpszClassName = WINDOW_CLASS;
     RegisterClassExW(&wc);
@@ -519,7 +519,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
     cc.hbrBackground = CreateSolidBrush(RGB(24, 24, 27));
     RegisterClassExW(&cc);
 
-    g_hwnd = CreateWindowExW(0, WINDOW_CLASS, L"Screen Paint Daemon", 0,
+    g_hwnd = CreateWindowExW(0, WINDOW_CLASS, L"Screen Marker", 0,
                              0, 0, 0, 0, HWND_MESSAGE, nullptr, inst, nullptr);
     if (!g_hwnd) return 1;
 
@@ -534,7 +534,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
 
     AddTrayIcon();
     ApplyHotkey();
-    Log(L"daemon started - hotkey " + HotkeyLabel() +
+    Log(L"tray helper started - hotkey " + HotkeyLabel() +
         (g_cfg.enabled ? L" (enabled)" : L" (disabled)"));
 
     MSG msg;
