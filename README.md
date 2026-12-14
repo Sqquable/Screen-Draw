@@ -1,16 +1,22 @@
 # Screen Paint
 
-Draw on top of whatever is running — a chess board, a video, a PDF — without screenshots.
+**Draw on top of whatever is running — a chess board, a video, a PDF — without screenshots.**
 
 It is a real transparent window sitting above your desktop. Strokes are live vector
 shapes drawn over the app underneath; nothing is captured, nothing is saved, and closing
 the app removes every mark instantly.
 
-![Palette](artifacts/palette-strip.png "width=819")
+![Screen Paint](artifacts/social-preview.png "width=760")
 
-![Strokes over a board](artifacts/strokes-preview.png "width=760")
+## Install
 
-## Quick start
+No Python, no compiler, no git — **[download the latest release](https://github.com/Sqquable/Screen-Draw/releases/latest)**,
+unzip it anywhere and double-click **`Screen Paint.bat`**.
+
+The first run installs PyQt6 by itself (needs Python 3 and an internet connection once);
+after that it opens instantly. Windows only.
+
+## Run from source
 
 ```bat
 git clone https://github.com/Sqquable/Screen-Draw.git
@@ -23,6 +29,12 @@ That opens the overlay and palette straight away — no tray helper needed to tr
 `run-debug.bat` does the same from a double-click and installs PyQt6 if it is
 missing. For the global **Ctrl+Shift+P** shortcut, build the tray helper once (see
 [Launch](#launch)); it needs `g++` on your PATH.
+
+## What it looks like
+
+![Palette](artifacts/palette-strip.png "width=819")
+
+![Strokes over a board](artifacts/strokes-preview.png "width=760")
 
 ## Launch
 
@@ -160,6 +172,7 @@ shortcut. The Python drawing layer only exists while you are drawing.
 | `autostart.py` | `--enable` / `--disable` / `--start` for the login shortcut on its own |
 | `requirements.txt` | `PyQt6` |
 | `run-debug.bat` | double-click launch with a console, installs PyQt6 if missing |
+| `Screen Paint.bat` | the download launcher: finds Python, installs PyQt6 once, opens with no console |
 | `screen-paint.ico` | taskbar/tray icon |
 | `artifacts/` | palette and stroke previews used in this README |
 

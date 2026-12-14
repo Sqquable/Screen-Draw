@@ -1,0 +1,9 @@
+# Normalise line endings: the .bat files must be CRLF or cmd.exe misreads them
+* text=auto
+*.bat text eol=crlf
+*.cpp text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.png binary
+*.ico binary
+*.exe binary
