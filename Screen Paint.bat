@@ -2,8 +2,9 @@
 title Screen Paint
 cd /d "%~dp0"
 
-rem One-click launcher for the download: no console left behind, and PyQt6 is
-rem installed on first run. Nothing here touches your files.
+rem Launcher for the download. It never installs anything on its own: it checks
+rem that Python and PyQt6 are present, tells you the exact command if they are
+rem not, and otherwise starts the overlay with no console window.
 
 set "PY="
 python -c "import sys" >nul 2>&1
@@ -15,10 +16,9 @@ if not defined PY (
 
 if not defined PY (
   echo.
-  echo   Screen Paint needs Python 3.
-  echo   Opening the download page - install it, then run this file again.
+  echo   Python 3 was not found on this machine.
+  echo   Install it from https://www.python.org/downloads/ then run this file again.
   echo.
-  start "" https://www.python.org/downloads/
   pause
   exit /b 1
 )
@@ -26,13 +26,15 @@ if not defined PY (
 %PY% -c "import PyQt6" >nul 2>&1
 if errorlevel 1 (
   echo.
-  echo   First run: installing PyQt6, one moment...
-  %PY% -m pip install --user PyQt6
-  if errorlevel 1 (
-    echo   Install failed. Check your connection and try again.
-    pause
-    exit /b 1
-  )
+  echo   PyQt6 is not installed for this Python. Nothing was downloaded.
+  echo   Open a terminal in this folder and run:
+  echo.
+  echo       %PY% -m pip install -r requirements.txt
+  echo.
+  echo   Then run this file again.
+  echo.
+  pause
+  exit /b 1
 )
 
 rem launch with pythonw so no black window stays open behind the overlay

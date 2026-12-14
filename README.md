@@ -10,11 +10,12 @@ the app removes every mark instantly.
 
 ## Install
 
-No Python, no compiler, no git — **[download the latest release](https://github.com/Sqquable/Screen-Draw/releases/latest)**,
+No compiler and no git — **[download the latest release](https://github.com/Sqquable/Screen-Draw/releases/latest)**,
 unzip it anywhere and double-click **`Screen Paint.bat`**.
 
-The first run installs PyQt6 by itself (needs Python 3 and an internet connection once);
-after that it opens instantly. Windows only.
+Requirements are listed in `requirements.txt` (PyQt6). The launcher never installs
+anything: if Python 3 or PyQt6 is missing it tells you the exact command and stops.
+Windows only.
 
 ## Run from source
 
@@ -172,7 +173,7 @@ shortcut. The Python drawing layer only exists while you are drawing.
 | `autostart.py` | `--enable` / `--disable` / `--start` for the login shortcut on its own |
 | `requirements.txt` | `PyQt6` |
 | `run-debug.bat` | double-click launch with a console, installs PyQt6 if missing |
-| `Screen Paint.bat` | the download launcher: finds Python, installs PyQt6 once, opens with no console |
+| `Screen Paint.bat` | the download launcher: checks Python and PyQt6, then starts with no console |
 | `screen-paint.ico` | taskbar/tray icon |
 | `artifacts/` | palette and stroke previews used in this README |
 
