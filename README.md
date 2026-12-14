@@ -13,7 +13,7 @@ the app removes every mark instantly.
 ## Quick start
 
 ```bat
-git clone https://github.com/YOUR-USERNAME/screen-paint.git
+git clone https://github.com/Sqquable/screen-paint.git
 cd screen-paint
 pip install -r requirements.txt
 python app.py
