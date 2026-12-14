@@ -39,13 +39,11 @@ shortcut.
 - **Change shortcut** opens a small dialog: hold Ctrl / Alt / Shift / Win and press any
   key. It is saved immediately and works without restarting anything. Combos the app
   already uses for itself (Ctrl+Alt+D/Z/C/P/X) are refused so drawing keys keep working.
-- `Screen Paint.lnk` — start just the drawing layer by hand.
-- `Screen Paint.vbs` — same launch with no console flash.
 - `run-debug.bat` — visible console, useful if something misbehaves.
+- `pythonw app.py` — the same launch with no console window.
 
-`Screen Paint.lnk` and `Screen Paint.vbs` are made on your own machine (they bake in
-your Python path), so they are not in the repo. Right-click `app.py` → *Send to* →
-*Desktop* for a shortcut, and launch without a console window with `pythonw app.py`.
+There is no `.lnk` or `.vbs` in the repo: those shortcuts bake in one machine's Python
+path. Right-click `app.py` → *Send to* → *Desktop* for a shortcut of your own.
 
 Requires `PyQt6` (`pip install -r requirements.txt`).
 
@@ -143,7 +141,7 @@ shortcut. The Python drawing layer only exists while you are drawing.
 | Symptom | Fix |
 | --- | --- |
 | Ctrl+Shift+P does nothing | Right-click the tray icon: if *Hotkey enabled* is unticked, tick it. Otherwise pick *Change shortcut* and try another combo. |
-| No tray icon at all | The daemon is not running. Start `screen-paint-daemon.exe`; it should also start at login (see above). |
+| No tray icon at all | The daemon is not running. Build and start it with `python install_daemon.py`; it also starts at login (see above). |
 | "That combination is already used" | Windows or another app owns it; the previous shortcut is kept. Choose a different one. |
 | Nothing draws | You may be in `PASS`. Look at the mode button; press `Ctrl+Alt+D` until it reads `DRAW`. |
 | Palette visible but clicks go to the app behind | Same cause, same fix. |
