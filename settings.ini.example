@@ -1,0 +1,13 @@
+# Example of the file install_daemon.py generates. Copy it to settings.ini and
+# replace the three paths with your own, or simply run install_daemon.py which
+# writes this for you.
+[screenpaint]
+enabled=1
+; Ctrl (2) + Shift (4) + P (80)
+hotkey_mods=6
+hotkey_vk=80
+; absolute path to pythonw.exe (the console-less Python)
+pythonw=C:\Python314\pythonw.exe
+; absolute paths inside this folder
+app=C:\path\to\screen-paint\app.py
+icon=C:\path\to\screen-paint\screen-paint.ico

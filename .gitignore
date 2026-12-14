@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Local machine details: settings.ini holds your own pythonw/app paths
+settings.ini
+
+# Build output and logs
+*.exe
+*.log
+
+# Shortcuts generated on your own desktop
+*.lnk
+*.vbs
+
+# Editors and Windows clutter
+.vscode/
+Thumbs.db
+desktop.ini
